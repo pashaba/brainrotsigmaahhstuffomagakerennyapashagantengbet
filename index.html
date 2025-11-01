@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Message for You</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            z-index: 0;
+        }
+        
+        h1 {
+            color: #e91e63;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .heart {
+            color: #e91e63;
+            font-size: 2rem;
+            margin: 10px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .input-container {
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ffb6c1;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            border-color: #e91e63;
+            box-shadow: 0 0 10px rgba(233, 30, 99, 0.3);
+        }
+        
+        button {
+            background: linear-gradient(to right, #e91e63, #ff4081);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(233, 30, 99, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        .message {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: rgba(255, 182, 193, 0.2);
+            border-radius: 15px;
+            display: none;
+            animation: fadeIn 1s;
+            position: relative;
+            z-index: 1;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message h2 {
+            color: #e91e63;
+            margin-bottom: 10px;
+        }
+        
+        .message p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .watermark {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            font-size: 0.8rem;
+            color: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(233, 30, 99, 0.3);
+            font-size: 1.5rem;
+            animation: float 8s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Untuk Kamu yang Spesial</h1>
+        <div class="heart">❤</div>
+        
+        <div class="input-container">
+            <input type="text" id="nameInput" placeholder="Masukkan namamu di sini...">
+        </div>
+        
+        <button id="generateBtn">Buat Pesan Romantis</button>
+        
+        <div class="message" id="message">
+            <h2 id="greeting">Selamat Ulang Tahun, <span id="userName"></span>!</h2>
+            <p id="loveMessage">Setiap hari bersamamu adalah anugerah. Aku mencintaimu lebih dari kata-kata bisa ungkapkan.</p>
+        </div>
+        
+        <div class="watermark">Made by Pasha Ganteng</div>
+        
+        <div class="floating-hearts" id="floatingHearts"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const nameInput = document.getElementById('nameInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const message = document.getElementById('message');
+            const userName = document.getElementById('userName');
+            const greeting = document.getElementById('greeting');
+            const loveMessage = document.getElementById('loveMessage');
+            const floatingHearts = document.getElementById('floatingHearts');
+            
+            // Membuat hati mengambang
+            function createFloatingHearts() {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '❤';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 8 + 's';
+                    heart.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+                    floatingHearts.appendChild(heart);
+                }
+            }
+            
+            createFloatingHearts();
+            
+            // Daftar pesan romantis
+            const greetings = [
+                "Selamat Ulang Tahun,",
+                "Untuk yang Tersayang,",
+                "Untuk Cintaku,",
+                "Untuk yang Teristimewa,"
+            ];
+            
+            const loveMessages = [
+                "Aku mencintaimu lebih dari kata-kata bisa ungkapkan. Setiap hari bersamamu adalah anugerah yang tak ternilai.",
+                "Di mataku, kamu adalah yang tercantik/cantik dan terhebat. Terima kasih telah menjadi bagian hidupku.",
+                "Cintaku padamu tumbuh lebih kuat setiap hari. Aku bersyukur memiliki seseorang sepertimu dalam hidupku.",
+                "Kamu adalah alasan aku tersenyum setiap hari. Hidup bersamamu adalah impian yang menjadi kenyataan.",
+                "Tak ada yang lebih aku inginkan selain melihatmu bahagia. Aku akan selalu ada untukmu, sekarang dan selamanya.",
+                "Dunia terasa lebih indah sejak kamu hadir dalam hidupku. Aku tak bisa membayangkan hidup tanpamu."
+            ];
+            
+            generateBtn.addEventListener('click', function() {
+                const name = nameInput.value.trim();
+                
+                if (name === '') {
+                    alert('Silakan masukkan nama terlebih dahulu!');
+                    return;
+                }
+                
+                // Tampilkan pesan
+                userName.textContent = name;
+                
+                // Pilih pesan secara acak
+                const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+                const randomLoveMessage = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+                
+                greeting.textContent = `${randomGreeting} ${name}!`;
+                loveMessage.textContent = randomLoveMessage;
+                
+                message.style.display = 'block';
+                
+                // Efek konfeti hati
+                createHeartConfetti();
+            });
+            
+            // Fungsi untuk membuat efek konfeti hati
+            function createHeartConfetti() {
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('floating-heart');
+                        heart.innerHTML = '❤';
+                        heart.style.left = Math.random() * 100 + '%';
+                        heart.style.top = Math.random() * 100 + '%';
+                        heart.style.animation = 'float 4s forwards';
+                        heart.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+                        heart.style.color = 'rgba(233, 30, 99, 0.7)';
+                        
+                        document.body.appendChild(heart);
+                        
+                        // Hapus elemen setelah animasi selesai
+                        setTimeout(() => {
+                            if (heart.parentNode) {
+                                heart.parentNode.removeChild(heart);
+                            }
+                        }, 4000);
+                    }, i * 100);
+                }
+            }
+            
+            // Memungkinkan enter untuk mengirim
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    generateBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
